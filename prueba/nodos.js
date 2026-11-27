@@ -17,6 +17,7 @@ nodo2.siguiente = nodo3
 // nodo1.siguiente = null
 
 const cabeza = nodo1
+let total = 0 
 let actual = cabeza
 
 while (actual !== null) {
@@ -24,5 +25,13 @@ while (actual !== null) {
     actual = actual.siguiente
 }
 
+actual = cabeza
+
+ while(actual !== null){
+    total += actual.dato.costo
+    actual = actual.siguiente
+ }
+
+ console.log(`costo total: ${total}`);
 
 
