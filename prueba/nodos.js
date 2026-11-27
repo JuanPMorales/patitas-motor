@@ -34,4 +34,3 @@ actual = cabeza
 
  console.log(`costo total: ${total}`);
 
-
