@@ -4,7 +4,7 @@ const listaInicio = new listaEnlazada()
 const listaFinal = new listaEnlazada()
 
 function verificar(lista, cabeza, cola, tamanio){
-    console.log(`Lista: ${lista.aArreglo()}`);
+    console.log(`Lista: ${lista.aArreglo().join(", ")}`);
     console.log(`Cabeza correcta: ${lista.cabeza.dato === cabeza ? "Si" : "No"} `);
     console.log(`Cola correcta: ${lista.cola.dato === cola ? "Si" : "No"}`);
     console.log(`Tamaño correcto: ${lista.obtenerTamanio() === tamanio ? "Si" : "Incorrecto"}`);
@@ -40,4 +40,14 @@ console.log("Agregar al inicio de una lista con varios nodos");
 listaInicio.agregarAlInicio("C")
 verificar(listaInicio, "C", "A", 3)
 
+// minireto 3 - dia 1
+console.log("======");
+const buesqueda = new listaEnlazada();
 
+buesqueda.agregarAlFinal("A");
+buesqueda.agregarAlFinal("B");
+buesqueda.agregarAlFinal("C");
+
+console.log(buesqueda.aArreglo());
+console.log(buesqueda.buscar(dato => dato === "B"));
+console.log(buesqueda.buscar(dato => dato === "X"));

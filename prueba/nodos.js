@@ -27,10 +27,10 @@ while (actual !== null) {
 
 actual = cabeza
 
- while(actual !== null){
+while(actual !== null){
     total += actual.dato.costo
     actual = actual.siguiente
- }
+}
 
- console.log(`costo total: ${total}`);
+console.log(`costo total: ${total}`);
 

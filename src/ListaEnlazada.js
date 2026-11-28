@@ -59,6 +59,23 @@ class listaEnlazada {
     obtenerTamanio(){
         return this.tamanio
     }
+
+
+    // minireto 3 - dia 1
+
+    buscar(condicion){
+        let actual = this.cabeza
+
+        while(actual !== null){
+            if(condicion(actual.dato)){
+                return actual.dato
+            }
+
+            actual = actual.siguiente
+        }
+        return null
+    }
 }
+
 
 module.exports = listaEnlazada;
