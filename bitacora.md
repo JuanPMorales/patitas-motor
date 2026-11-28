@@ -134,3 +134,86 @@ cabeza → [C] → [B] → [A] → null
 
 tamanio = 3
 ```
+
+# Minireto 3 - día 1
+
+## Caso 1: Eliminar la cabeza
+ANTES:
+```
+cabeza → [A] → [B] → [C] → null
+                      ↑
+                     cola
+```
+DESPUÉS:
+```
+cabeza → [B] → [C] → null
+                ↑
+               cola
+
+tamanio = 2
+```
+
+## Caso 2: Eliminar un nodo intermedio
+
+ANTES:
+```
+cabeza → [A] → [B] → [C] → null
+          ↑     ↑     ↑
+       anterior actual cola
+```
+DESPUÉS:
+```
+cabeza → [A] ──────→ [C] → null
+                      ↑
+                     cola
+
+tamanio = 2
+```
+
+## Caso 3: Eliminar la cola
+ANTES:
+```
+cabeza → [A] → [B] → [C] → null
+                ↑     ↑
+            anterior actual
+                      cola
+```
+DESPUÉS:
+```
+cabeza → [A] → [B] → null
+                ↑
+               cola
+
+tamanio = 2
+```
+
+
+## Complejidad de las operaciones
+
+Sea `n` la cantidad de nodos de la lista. Las complejidades de búsqueda
+suponen que evaluar la condición para cada dato toma tiempo constante.
+
+| Operación | Complejidad temporal | Motivo |
+|---|---|---|
+| Crear una lista (`constructor`) | O(1) | Inicializa cabeza, cola y tamaño. |
+| Agregar al inicio (`agregarAlInicio`) | O(1) | Enlaza el nodo nuevo con la cabeza y actualiza la cabeza. |
+| Agregar al final (`agregarAlFinal`) | O(1) | La referencia `cola` permite enlazar el nodo sin recorrer la lista. |
+| Recorrer (`recorrer`) | O(n) | Visita cada nodo una vez. |
+| Convertir a arreglo (`aArreglo`) | O(n) tiempo, O(n) espacio | Visita los nodos y guarda sus datos en un arreglo nuevo. |
+| Comprobar si está vacía (`estaVacia`) | O(1) | Solo comprueba si `cabeza` es `null`. |
+| Obtener tamaño (`obtenerTamanio`) | O(1) | Lee el contador `tamanio`. |
+| Buscar (`buscar`) | O(n) en el peor caso | Puede revisar todos los nodos si el dato no está o está al final. |
+| Insertar después de una condición (`insertarDespuesDe`) | O(n) en el peor caso | Busca el nodo; una vez encontrado, enlazar el nuevo nodo toma O(1). |
+| Eliminar por condición (`eliminar`) | O(n) en el peor caso | Recorre la lista hasta encontrar el dato y conserva el nodo anterior para actualizar el enlace. |
+
+### ¿Por qué eliminar la cola requiere recorrer la lista?
+
+Porque una lista simplemente enlazada solo tiene
+referencias hacia el siguiente nodo.
+
+Aunque conocemos la cola, no podemos acceder directamente
+al nodo anterior. Debemos recorrer la lista desde la
+cabeza para encontrarlo y convertirlo en la nueva cola.
+
+Por esta razón, eliminar la cola es O(n) en tiempo
+y O(1) en espacio auxiliar.
