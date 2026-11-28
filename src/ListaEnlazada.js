@@ -32,5 +32,33 @@ class listaEnlazada {
         }
         this.tamanio++
     }
+
+    recorrer(callback){
+        let actual = this.cabeza
+
+        while(actual !== null){
+            callback(actual.dato)
+            actual = actual.siguiente
+        }
+    }
+
+    aArreglo(){
+        const datos = []
+
+        this.recorrer(dato => {
+            datos.push(dato)
+        })
+
+        return datos
+    }
+
+    estaVacia(){
+        this.cabeza === null
+    }
+
+    obtenerTamanio(){
+        return this.tamanio
+    }
 }
+
 module.exports = listaEnlazada;
