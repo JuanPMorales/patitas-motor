@@ -217,3 +217,27 @@ cabeza para encontrarlo y convertirlo en la nueva cola.
 
 Por esta razón, eliminar la cola es O(n) en tiempo
 y O(1) en espacio auxiliar.
+
+## Comparación entre ListaEnlazada y Arreglo
+
+Sea `n` la cantidad de elementos de la estructura
+y `k` la posición de la atención que queremos consultar.
+
+| Operación | ListaEnlazada | Arreglo | Motivo |
+|---|---|---|---|
+| Agregar al final | O(1) | O(1) | La lista utiliza la cola y el arreglo utiliza push(). |
+| Agregar al inicio | O(1) | O(n) | La lista modifica la cabeza, mientras que el arreglo desplaza los elementos. |
+| Acceder a la atención número k | O(n) | O(1) | La lista debe recorrer los nodos, mientras que el arreglo accede directamente por índice. |
+| Buscar | O(n) | O(n) | Ambas estructuras pueden necesitar recorrer todos sus elementos. |
+| Eliminar la primera atención | O(1) | O(n) | La lista actualiza la cabeza, mientras que el arreglo desplaza los elementos restantes. |
+
+### Conclusión
+
+La lista enlazada es más eficiente para agregar y eliminar
+elementos al inicio, ya que solamente modifica referencias.
+
+El arreglo es más eficiente para acceder a una posición
+específica, porque permite utilizar índices directamente.
+
+Ambas estructuras tienen una complejidad temporal O(n)
+en las búsquedas secuenciales en el peor caso.
