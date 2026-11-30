@@ -240,4 +240,27 @@ El arreglo es más eficiente para acceder a una posición
 específica, porque permite utilizar índices directamente.
 
 Ambas estructuras tienen una complejidad temporal O(n)
-en las búsquedas secuenciales en el peor caso.
+en las búsquedas secuenciales en el peor caso.`
+
+## Estado de una cola con referencias frente y final
+
+Después de encolar a Lola, Toby y Mía: 
+
+```
+frente                                  final
+  │                                       │
+  ▼                                       ▼
+[Lola | siguiente] → [Toby | siguiente] → [Mía | null]
+
+Cantidad: 3`
+```
+
+Después de desencolar una vez, sale Lola:
+```
+frente                 final
+  │                      │
+  ▼                      ▼
+[Toby | siguiente] → [Mía | null]
+
+Cantidad: 2
+```
