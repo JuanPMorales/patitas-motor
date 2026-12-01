@@ -296,3 +296,15 @@ mensajes dentro de los ciclos medidos.
 |---|---|---|
 | Insertar n turnos | O(n) | O(n) amortizado |
 | Retirar n turnos | O(n) | O(n²), bajo el modelo habitual de desplazamiento |
+
+
+## Orden de atención y la hora de inicio de cada mascota
+| Orden | Mascota | Tipo | Llegada | Inicio de atención | Fin | Espera |
+|---|---|---|---|---|---|---|
+| 1 | Toby | General | 08:00 | 08:00 | 08:20 | 0 min |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 08:40 | 10 min |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 09:00 | 15 min |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 09:20 | 0 min |
+| 5 | Max | General | 08:05 | 09:20 | 09:40 | 75 min |
+| 6 | Simón | General | 08:20 | 09:40 | 10:00 | 80 min |
+| 7 | Nala | General | 08:40 | 10:00 | 10:20 | 80 min | 
