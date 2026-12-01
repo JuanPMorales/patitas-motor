@@ -264,3 +264,35 @@ frente                 final
 
 Cantidad: 2
 ```
+
+## Comparación entre Cola y arreglo
+
+Me di el tiempo para 100.000 turnos y
+después retirar los 100.000 turnos con dos implementaciones:
+
+- Una cola enlazada que utiliza encolar() y desencolar().
+- Un arreglo que utiliza push() y shift().
+
+Los tiempos se calcularon con Date.now(), restando el momento
+de inicio al momento de finalización de cada proceso.
+
+Los objetos se prepararon antes de medir y no se imprimieron
+mensajes dentro de los ciclos medidos.
+
+| Implementación | Insertar 100.000 turnos | Retirar 100.000 turnos |
+|---|---|---|
+| Cola enlazada | 3 ms | 4 ms |
+| Arreglo con push y shift | 4 ms | 9369 ms |
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| Encolar un turno | `encolar()`: O(1) | `push()`: O(1) amortizado |
+| Desencolar un turno | `desencolar()`: O(1) | `shift()`: O(n) en el análisis habitual |
+| Consultar el siguiente | `verFrente()`: O(1) | `arreglo[0]`: O(1) |
+| Comprobar si está vacía | `estaVacia()`: O(1) | `arreglo.length === 0`: O(1) |
+| Consultar cantidad | `tamanio()`: O(1) | `arreglo.length`: O(1) |
+
+| Proceso | Cola enlazada | Arreglo |
+|---|---|---|
+| Insertar n turnos | O(n) | O(n) amortizado |
+| Retirar n turnos | O(n) | O(n²), bajo el modelo habitual de desplazamiento |
