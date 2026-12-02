@@ -9,10 +9,8 @@ class Recepcion {
     registrarLlegada(turno) {
         if (turno.tipo === "Urgencia") {
             this.urgencias.encolar(turno);
-        } else if (turno.tipo === "General") {
-            this.generales.encolar(turno);
         } else {
-            throw new Error("Tipo de turno desconocido: " + turno.tipo);
+            this.generales.encolar(turno);
         }
     }
 

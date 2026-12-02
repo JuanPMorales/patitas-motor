@@ -299,12 +299,13 @@ mensajes dentro de los ciclos medidos.
 
 
 ## Orden de atención y la hora de inicio de cada mascota
-| Orden | Mascota | Tipo | Llegada | Inicio de atención | Fin | Espera |
-|---|---|---|---|---|---|---|
-| 1 | Toby | General | 08:00 | 08:00 | 08:20 | 0 min |
-| 2 | Luna | Urgencia | 08:10 | 08:20 | 08:40 | 10 min |
-| 3 | Kira | Urgencia | 08:25 | 08:40 | 09:00 | 15 min |
-| 4 | Rocky | Urgencia | 09:00 | 09:00 | 09:20 | 0 min |
-| 5 | Max | General | 08:05 | 09:20 | 09:40 | 75 min |
-| 6 | Simón | General | 08:20 | 09:40 | 10:00 | 80 min |
-| 7 | Nala | General | 08:40 | 10:00 | 10:20 | 80 min | 
+
+|Orden|Mascota|Tipo|Motivo|Hora de llegada|Inicio de atención|
+|:--:|:--|:--|:--|:--:|:--:|
+|1|Toby|General|Control de vacunas|8:00|8:00|
+|2|Luna|Urgencia|Intoxicación|8:10|8:20|
+|3|Kira|Urgencia|Herida en pata|8:25|8:40|
+|4|Rocky|Urgencia|Dificultad para respirar|9:00|9:00|
+|5|Max|General|Revisión de piel|8:05|9:20|
+|6|Simón|General|Corte de uñas|8:20|9:40|
+|7|Nala|General|Desparasitación|8:40|10:00|
