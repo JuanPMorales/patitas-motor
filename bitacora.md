@@ -312,3 +312,30 @@ porque no necesita desplazar los elementos restantes.
 
 ## Pila
 Utilizare nodos para que todas las operaciones sean O(1).
+
+### Pruebas
+
+Las pilas se representan desde el tope hacia la base.
+
+| Acción | Historial | Deshacer | Rehacer |
+|---|---|---|---|
+| Agregar A | A | +A | Vacía |
+| Agregar B | A, B | +B, +A | Vacía |
+| Eliminar A | B | -A, +B, +A | Vacía |
+| Deshacer | A, B | +B, +A | -A |
+| Deshacer | A | +A | +B, -A |
+| Rehacer | A, B | +B, +A | -A |
+| Agregar C | A, B, C | +C, +B, +A | Vacía |
+| Rehacer | A, B, C | +C, +B, +A | Vacía |
+
+### Complejidad
+
+| Método de Pila | Temporal | Espacial auxiliar |
+|---|---|---|
+| apilar() | O(1) | O(1) |
+| desapilar() | O(1) | O(1) |
+| verTope() | O(1) | O(1) |
+| estaVacia() | O(1) | O(1) |
+| tamanio() | O(1) | O(1) |
+
+El historial final debe contener A, B y C.
