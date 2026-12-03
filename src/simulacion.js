@@ -1,5 +1,7 @@
 const Recepcion = require("./Recepcion.js");
+const Editor = require("./Editor.js");
 
+const editor = new Editor();
 const recepcion = new Recepcion();
 
 const turnos = [
@@ -72,15 +74,21 @@ let consultorioLibre = tiempoActual
 let llegadas = 0
 
 const resultado = []
+let atencionActual = null;
 
-while(resultado.length < turnos.length){
+while(resultado.length < turnos.length || atencionActual !== null){
     while(llegadas < turnos.length && aMinutos(turnos[llegadas].horaLlegada) <= tiempoActual){
         recepcion.registrarLlegada(turnos[llegadas])
         llegadas++
     } 
 
+    if (atencionActual !== null && tiempoActual >= consultorioLibre) {
+        editor.agregar(atencionActual.mascota, atencionActual);
+        atencionActual = null;
+    }
 
-    if (tiempoActual >= consultorioLibre){
+
+    if (tiempoActual >= consultorioLibre && resultado.length < turnos.length){
         const turno = recepcion.llamarSiguiente();
 
         if (turno != null){
@@ -93,34 +101,106 @@ while(resultado.length < turnos.length){
                 atencion: aHoras(tiempoActual),
                 espera: espera
             });
-            consultorioLibre = tiempoActual + duracionConsulta
+
+
+            atencionActual = {
+                mascota: turno.mascota,
+                motivo: turno.motivo,
+                tipo: turno.tipo,
+                inicio: aHoras(tiempoActual),
+                fin: aHoras(tiempoActual + duracionConsulta)
+            }
+        consultorioLibre = tiempoActual + duracionConsulta
         }
     }
     tiempoActual++
 }
 
-console.table(resultado);
+// console.table(resultado);
 
-const urgencias = resultado.filter(turno => turno.tipo === "Urgencia");
+function promedioEspera(resultado, tipo){
+    const turnos = resultado.filter(turno => turno.tipo === tipo);
 
-const generales = resultado.filter(turno => turno.tipo === "General");
+    const total = turnos.reduce(
+        (suma, turno) => suma + turno.espera, 0
+    );
 
-const totalEsperaUrgencias = urgencias.reduce(
-    (total, turno) => total + turno.espera, 0
-);
+    return turnos.length > 0 ? total / turnos.length : 0;
+}
 
-const totalEsperaGenerales = generales.reduce(
-    (total, turno) => total + turno.espera, 0
-);
+function mostrarReporte(){
+    console.log("Reporte");
 
-const promedioUrgencias = urgencias.length > 0
-    ? totalEsperaUrgencias / urgencias.length
-    : 0;
+    console.table(resultado);
+    console.table([
+        {
+            tipo: "Urgencia",
+            promedio: promedioEspera(resultado, "Urgencia").toFixed(2),
+            unidad: "minutos"
+        },
+        {
+            tipo: "General",
+            promedio: promedioEspera(resultado, "General").toFixed(2),
+            unidad: "minutos"
+        }
+    ]);
+}
 
-const promedioGenerales = generales.length > 0
-    ? totalEsperaGenerales / generales.length
-    : 0;
+// Dia 2 - minireto 8
+function simulacionError(){
+    console.log("Error");
+    const nuevaAtencion = {
+        mascota: "Toby",
+        motivo: "Control adicional",
+        tipo: "General",
+        inicio: "10:20",
+        fin: "10:40"
+    };
 
-console.log("Promedio urgencias:", promedioUrgencias.toFixed(2), "minutos");
+    editor.agregar("Luna", nuevaAtencion);
+    console.log("Error: atención de Toby registrada en Luna.");
 
-console.log("Promedio generales:", promedioGenerales.toFixed(2), "minutos");
+    editor.deshacer();
+    console.log("Deshacer: atención equivocada eliminada.");
+
+    editor.agregar("Toby", nuevaAtencion);
+    console.log("Corrección: atención registrada en Toby.");
+
+    console.table([
+        {
+            mascota: "Toby",
+            atenciones: editor.registro.historiales
+                .get("Toby").obtenerTamanio()
+        },
+        {
+            mascota: "Luna",
+            atenciones: editor.registro.historiales
+                .get("Luna").obtenerTamanio()
+        }
+    ]);
+
+    console.log("Pila rehacer vacía:", editor.pilaRehacer.estaVacia());
+}
+
+function mostrarHistoriales() {
+
+    console.log("Historial Clinico");
+
+    editor.registro.historiales.forEach((historial, mascota) => {
+
+        console.log("\nMascota:", mascota);
+        console.log("Total de atenciones:", historial.obtenerTamanio());
+
+        console.table(historial.aArreglo());
+    });
+}
+
+function validarSeguridad(){
+    console.log("Validar seguridad");
+    recepcion.llamarSiguiente()
+}
+
+simulacionError();
+mostrarReporte();
+mostrarHistoriales();
+validarSeguridad();
