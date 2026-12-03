@@ -339,3 +339,66 @@ Las pilas se representan desde el tope hacia la base.
 | tamanio() | O(1) | O(1) |
 
 El historial final debe contener A, B y C.
+
+## Día 2 - Mini reto 8
+
+### Estructuras de datos
+
+| Estructura | Principio | Uso en Patitas | Complejidad temporal |
+|---|---|---|---|
+| Nodo | Enlace secuencial | Conectar elementos | Crear O(1) |
+| Lista enlazada | Secuencial | Historial clínico | Agregar al inicio y final O(1), buscar, eliminar y recorrer O(n) |
+| Cola enlazada | FIFO | Gestionar turnos generales y urgencias | Encolar, desencolar y verFrente O(1) |
+| Pila enlazada | LIFO | Deshacer y rehacer acciones | Apilar, desapilar y verTope O(1) |
+| Map | Clave-valor | Asociar mascotas con sus historiales | Insertar y consultar O(1) promedio habitual |
+| Arreglo | Secuencial | Almacenar turnos y resultados | Acceder O(1), push O(1) amortizado, recorrer O(n) |
+
+### Resultados de la simulación
+
+| Orden | Mascota | Tipo | Llegada | Inicio | Fin | Espera (min) |
+|---|---|---|---|---|---|---|
+| 1 | Toby | General | 08:00 | 08:00 | 08:20 | 0 |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 08:40 | 10 |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 09:00 | 15 |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 09:20 | 0 |
+| 5 | Max | General | 08:05 | 09:20 | 09:40 | 75 |
+| 6 | Simón | General | 08:20 | 09:40 | 10:00 | 80 |
+| 7 | Nala | General | 08:40 | 10:00 | 10:20 | 80 |
+
+### Promedios de espera
+
+| Tipo | Espera total | Turnos | Promedio esperado |
+|---|---|---|---|
+| Urgencia | 25 min | 3 | 8.33 min |
+| General | 235 min | 4 | 58.75 min |
+
+### Corrección de errores
+
+Se registró una atención adicional de Toby en el historial
+de Luna. Mediante deshacer se eliminó el registro equivocado
+y luego se registró en la mascota correcta.
+
+| Mascota | Atenciones iniciales | Registro equivocado | Deshacer | Corrección |
+|---|---|---|---|---|
+| Toby | 1 | 1 | 1 | 2 |
+| Luna | 1 | 2 | 1 | 1 |
+
+La pila de rehacer quedó vacía después de realizar
+la nueva acción.
+
+### Validación de seguridad
+
+Se intentó llamar al siguiente turno con ambas colas
+vacías. El programa mostró el mensaje:
+
+"No hay mascotas en la sala de espera."
+
+El programa no presentó errores.
+
+### Complejidad de la simulación
+
+- Temporal: O(n + t).
+- Espacial: O(n).
+
+Donde n es la cantidad de turnos y t la cantidad de
+minutos recorridos.
