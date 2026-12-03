@@ -402,3 +402,31 @@ El programa no presentó errores.
 
 Donde n es la cantidad de turnos y t la cantidad de
 minutos recorridos.
+
+## Día 3 - Recursividad y catálogo de servicios
+
+### Planificación de funciones recursivas
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| contarServicios | La categoría no tiene subcategorías. | Contar los servicios de cada subcategoría. | Sumar los servicios propios y los de sus subcategorías. |
+| listarCatalogo | La categoría no tiene subcategorías. | Listar cada subcategoría aumentando el nivel en 1. | Mostrar la categoría, sus servicios y sus subcategorías con sangría. |
+| profundidad | La categoría no tiene subcategorías y retorna 1. | Calcular la profundidad de cada subcategoría. | Sumar 1 a la mayor profundidad encontrada. |
+
+### Traza de la pila de llamadas: Cirugías
+
+| Paso | Acción | Pila (tope primero) | Total activo |
+|---|---|---|---|
+| 1 | Llamar Cirugías | Cirugías | 0 |
+| 2 | Llamar Esterilización | Esterilización, Cirugías | 2 |
+| 3 | Esterilización retorna 2 | Cirugías | 2 |
+| 4 | Llamar Limpieza dental | Limpieza dental, Cirugías | 1 |
+| 5 | Limpieza dental retorna 1 | Cirugías | 3 |
+| 6 | Cirugías retorna 3 | Vacía | 3 (resultado final) |
+
+### Resultado de la traza
+
+Cirugías tiene un total de 3 servicios.
+
+La pila de llamadas funciona bajo el principio LIFO,
+ya que la última función llamada es la primera en finalizar.
