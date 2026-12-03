@@ -93,4 +93,120 @@ console.log("Profundidad:", profundidad(catalogo));
 
 listarCatalogo(catalogo);
 
+
+function buscarServicio(categoria, nombre) {
+
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return servicio;
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const encontrado = buscarServicio(subcategoria, nombre);
+
+        if (encontrado !== null) {
+            return encontrado;
+        }
+    }
+
+    return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return [categoria.nombre, servicio.nombre];
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const ruta = rutaDeServicio(subcategoria, nombre);
+
+        if (ruta !== null) {
+            return [categoria.nombre, ...ruta];
+        }
+    }
+
+    return null;
+}
+
+function sumarPrecios(categoria) {
+
+    let total = 0;
+
+    for (const servicio of categoria.servicios) {
+        total += servicio.precio;
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        total += sumarPrecios(subcategoria);
+    }
+
+    return total;
+}
+
+
+function precioPaquete(categoria) {
+    return sumarPrecios(categoria) * 0.90;
+}
+
+function serviciosEnRango(categoria, min, max) {
+
+    const resultado = [];
+
+    for (const servicio of categoria.servicios) {
+        if (servicio.precio >= min && servicio.precio <= max) {
+            resultado.push(servicio);
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        resultado.push(
+            ...serviciosEnRango(subcategoria, min, max)
+        );
+    }
+
+    return resultado;
+}
+
+const nombres = [
+    "Consulta general",
+    "Consulta ocular",
+    "Peluquería"
+];
+
+console.log("\n--- BÚSQUEDA DE SERVICIOS ---");
+
+for (const nombre of nombres) {
+    console.log(nombre, buscarServicio(catalogo, nombre));
+}
+
+console.log("\n--- RUTAS DE SERVICIOS ---");
+
+for (const nombre of nombres) {
+    console.log(nombre, rutaDeServicio(catalogo, nombre));
+}
+
+console.log("\n--- PRECIO DE PAQUETES ---");
+
+const consultas = catalogo.subcategorias.find(
+    categoria => categoria.nombre === "Consultas"
+);
+
+const cirugias = catalogo.subcategorias.find(
+    categoria => categoria.nombre === "Cirugías"
+);
+
+console.log("Paquete Consultas:", precioPaquete(consultas));
+console.log("Paquete Cirugías:", precioPaquete(cirugias));
+console.log("Paquete completo:", precioPaquete(catalogo));
+
+console.log("\n--- SERVICIOS EN RANGO ---");
+
+console.table(serviciosEnRango(catalogo, 60000, 60000));
+console.table(serviciosEnRango(catalogo, 120000, 120000));
+console.table(serviciosEnRango(catalogo, 500000, 600000));
+
 module.exports = catalogo;

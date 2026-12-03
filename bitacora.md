@@ -430,3 +430,46 @@ Cirugías tiene un total de 3 servicios.
 
 La pila de llamadas funciona bajo el principio LIFO,
 ya que la última función llamada es la primera en finalizar.
+
+### Funciones implementadas
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| buscarServicio | Encuentra el servicio o no quedan subcategorías. | Buscar en cada subcategoría. | Retornar la primera coincidencia o null. |
+| rutaDeServicio | Encuentra el servicio o no quedan subcategorías. | Buscar la ruta en cada subcategoría. | Agregar el nombre de la categoría actual a la ruta. |
+| sumarPrecios | No hay subcategorías. | Sumar los precios de cada subcategoría. | Acumular todos los precios. |
+| precioPaquete | No aplica, no es recursiva. | Utilizar sumarPrecios. | Aplicar el 10 % de descuento al total. |
+| serviciosEnRango | No hay subcategorías. | Buscar servicios en cada subcategoría. | Unir los servicios que cumplen el rango. |
+
+### Error común: aplicar el descuento en cada llamada recursiva
+
+Ejemplo utilizando la categoría Cirugías:
+
+| Categoría | Precio original |
+|---|---:|
+| Esterilización | $630.000 |
+| Limpieza dental | $150.000 |
+| Total | $780.000 |
+
+#### Forma incorrecta
+
+Se aplica el descuento en cada subcategoría:
+
+- Esterilización: $630.000 × 0.90 = $567.000.
+- Limpieza dental: $150.000 × 0.90 = $135.000.
+- Subtotal: $702.000.
+- Cirugías: $702.000 × 0.90 = $631.800.
+
+El resultado es incorrecto porque se aplica el descuento
+dos veces, generando un descuento real del 19 %.
+
+#### Forma correcta
+
+- Total: $630.000 + $150.000 = $780.000.
+- Descuento: $780.000 × 0.10 = $78.000.
+- Precio final: $702.000.
+
+| Método | Precio final | Descuento |
+|---|---:|---:|
+| Incorrecto | $631.800 | 19 % |
+| Correcto | $702.000 | 10 % |
