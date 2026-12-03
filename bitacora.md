@@ -473,3 +473,57 @@ dos veces, generando un descuento real del 19 %.
 |---|---:|---:|
 | Incorrecto | $631.800 | 19 % |
 | Correcto | $702.000 | 10 % |
+
+### Funciones recursivas
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| tamanioRecursivo | null → 0 | Siguiente nodo | Sumar 1 |
+| costoTotalRecursivo | null → 0 | Siguiente nodo | Sumar costo |
+| buscarRecursivo | null o coincidencia | Siguiente nodo | Retornar resultado |
+| imprimirAlReves | null | Siguiente nodo | Imprimir al regresar |
+
+### Resultados esperados
+
+| Mascota | Tamaño iterativo/recursivo | Costo iterativo/recursivo |
+|---|---:|---:|
+| Lola | 3 / 3 | $275000 |
+| Toby | 3 / 3 | $265000 |
+| Mía | 2 / 2 | $280000 |
+
+### Impresión al revés
+
+La pila de llamadas funciona bajo el principio LIFO,
+permitiendo imprimir los nodos en orden inverso sin
+utilizar arreglos ni pilas explícitas.
+
+### Prueba con 100.000 atenciones
+
+Resultado esperado:
+
+- Iterativo: 100000.
+- Recursivo: RangeError: Maximum call stack size exceeded.
+
+La recursividad consume memoria O(n) en la pila de
+llamadas, provocando un desbordamiento al superar su límite.
+
+### Complejidad algorítmica
+
+| Operación | Tiempo iterativo | Espacio iterativo | Tiempo recursivo | Espacio recursivo |
+|---|---|---|---|---|
+| Tamaño | O(1) | O(1) | O(n) | O(n) |
+| Costo total | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) | O(n) | O(n) | O(n) |
+
+Para imprimir al revés de forma iterativa se considera
+una pila o arreglo auxiliar.
+
+### Decisión técnica
+
+| Operación | Versión oficial | Justificación |
+|---|---|---|
+| Tamaño | Contador | Consulta en O(1). |
+| Costo total | Iterativa | Menor consumo de memoria. |
+| Buscar | Iterativa | Evita desbordamientos. |
+| Imprimir al revés | Iterativa con pila | Soporta historiales grandes. |
