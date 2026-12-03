@@ -265,47 +265,47 @@ frente                 final
 Cantidad: 2
 ```
 
-## Comparación entre Cola y arreglo
+## Comparación entre cola enlazada y arreglo
 
-Me di el tiempo para 100.000 turnos y
-después retirar los 100.000 turnos con dos implementaciones:
+Se midió el tiempo de inserción y eliminación de 100.000
+turnos utilizando Date.now(), con los objetos preparados
+antes de iniciar la medición.
 
-- Una cola enlazada que utiliza encolar() y desencolar().
-- Un arreglo que utiliza push() y shift().
-
-Los tiempos se calcularon con Date.now(), restando el momento
-de inicio al momento de finalización de cada proceso.
-
-Los objetos se prepararon antes de medir y no se imprimieron
-mensajes dentro de los ciclos medidos.
-
-| Implementación | Insertar 100.000 turnos | Retirar 100.000 turnos |
+| Implementación | Insertar | Retirar |
 |---|---|---|
 | Cola enlazada | 3 ms | 4 ms |
-| Arreglo con push y shift | 4 ms | 9369 ms |
+| Arreglo (push y shift) | 4 ms | 9369 ms |
+
+### Complejidad algorítmica
 
 | Operación | Cola enlazada | Arreglo |
 |---|---|---|
-| Encolar un turno | `encolar()`: O(1) | `push()`: O(1) amortizado |
-| Desencolar un turno | `desencolar()`: O(1) | `shift()`: O(n) en el análisis habitual |
-| Consultar el siguiente | `verFrente()`: O(1) | `arreglo[0]`: O(1) |
-| Comprobar si está vacía | `estaVacia()`: O(1) | `arreglo.length === 0`: O(1) |
-| Consultar cantidad | `tamanio()`: O(1) | `arreglo.length`: O(1) |
-
-| Proceso | Cola enlazada | Arreglo |
-|---|---|---|
+| Insertar | O(1) | O(1) amortizado |
+| Retirar | O(1) | O(n) |
+| Consultar siguiente | O(1) | O(1) |
+| Comprobar si está vacía | O(1) | O(1) |
+| Consultar tamaño | O(1) | O(1) |
 | Insertar n turnos | O(n) | O(n) amortizado |
-| Retirar n turnos | O(n) | O(n²), bajo el modelo habitual de desplazamiento |
+| Retirar n turnos | O(n) | O(n²) |
 
+La cola enlazada es más eficiente al retirar turnos,
+porque no necesita desplazar los elementos restantes.
 
-## Orden de atención y la hora de inicio de cada mascota
+## Orden de atención y comparación con el cálculo manual
 
-|Orden|Mascota|Tipo|Motivo|Hora de llegada|Inicio de atención|
-|:--:|:--|:--|:--|:--:|:--:|
-|1|Toby|General|Control de vacunas|8:00|8:00|
-|2|Luna|Urgencia|Intoxicación|8:10|8:20|
-|3|Kira|Urgencia|Herida en pata|8:25|8:40|
-|4|Rocky|Urgencia|Dificultad para respirar|9:00|9:00|
-|5|Max|General|Revisión de piel|8:05|9:20|
-|6|Simón|General|Corte de uñas|8:20|9:40|
-|7|Nala|General|Desparasitación|8:40|10:00|
+| Orden | Mascota | Tipo | Llegada | Inicio manual | Inicio programa | Espera (min) |
+|---|---|---|---|---|---|---|
+| 1 | Toby | General | 08:00 | 08:00 | 08:00 | 0 |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 08:20 | 10 |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 08:40 | 15 |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 09:00 | 0 |
+| 5 | Max | General | 08:05 | 09:20 | 09:20 | 75 |
+| 6 | Simón | General | 08:20 | 09:40 | 09:40 | 80 |
+| 7 | Nala | General | 08:40 | 10:00 | 10:00 | 80 |
+
+### Promedios de espera
+
+| Tipo | Cálculo manual | Programa |
+|---|---|---|
+| Urgencias | 8.33 min | 8.33 min |
+| Generales | 58.75 min | 58.75 min |

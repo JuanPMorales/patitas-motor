@@ -100,3 +100,27 @@ while(resultado.length < turnos.length){
 }
 
 console.table(resultado);
+
+const urgencias = resultado.filter(turno => turno.tipo === "Urgencia");
+
+const generales = resultado.filter(turno => turno.tipo === "General");
+
+const totalEsperaUrgencias = urgencias.reduce(
+    (total, turno) => total + turno.espera, 0
+);
+
+const totalEsperaGenerales = generales.reduce(
+    (total, turno) => total + turno.espera, 0
+);
+
+const promedioUrgencias = urgencias.length > 0
+    ? totalEsperaUrgencias / urgencias.length
+    : 0;
+
+const promedioGenerales = generales.length > 0
+    ? totalEsperaGenerales / generales.length
+    : 0;
+
+console.log("Promedio urgencias:", promedioUrgencias.toFixed(2), "minutos");
+
+console.log("Promedio generales:", promedioGenerales.toFixed(2), "minutos");
