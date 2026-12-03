@@ -309,3 +309,6 @@ porque no necesita desplazar los elementos restantes.
 |---|---|---|
 | Urgencias | 8.33 min | 8.33 min |
 | Generales | 58.75 min | 58.75 min |
+
+## Pila
+Utilizare nodos para que todas las operaciones sean O(1).
