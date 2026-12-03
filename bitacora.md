@@ -523,7 +523,11 @@ una pila o arreglo auxiliar.
 
 | Operación | Versión oficial | Justificación |
 |---|---|---|
-| Tamaño | Contador | Consulta en O(1). |
-| Costo total | Iterativa | Menor consumo de memoria. |
-| Buscar | Iterativa | Evita desbordamientos. |
-| Imprimir al revés | Iterativa con pila | Soporta historiales grandes. |
+| Obtener tamaño | Contador | Permite consultar el tamaño en O(1) sin recorrer la lista. |
+| Calcular costo total | Iterativa | Utiliza menos memoria, O(1). |
+| Buscar | Iterativa | Evita el desbordamiento de la pila de llamadas. |
+| Imprimir al revés | Iterativa con pila auxiliar | Permite trabajar con historiales grandes sin superar el límite de recursividad. |
+
+Se conservarán las versiones recursivas con fines educativos,
+pero se priorizarán las iterativas por su eficiencia,
+menor consumo de memoria y escalabilidad.
