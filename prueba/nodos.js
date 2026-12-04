@@ -1,4 +1,4 @@
-const nodo = require('../src/nodo.js')
+const nodo = require('../src/estructuras/Nodo.js')
 
 const lola = [
     { fecha: "02/02", motivo: "Vacunación anual", veterinario: "Dra. Ríos", costo: 85000 },

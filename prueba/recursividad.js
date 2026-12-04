@@ -1,5 +1,5 @@
-const RegistroClinico = require("../src/RegistroClinico.js");
-const listaEnlazada = require("../src/ListaEnlazada.js");
+const RegistroClinico = require("../src/dominio/RegistroClinico.js");
+const listaEnlazada = require("../src/estructuras/ListaEnlazada.js");
 
 const registro = new RegistroClinico();
 

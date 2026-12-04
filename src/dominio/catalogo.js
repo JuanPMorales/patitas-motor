@@ -87,11 +87,11 @@ function profundidad(categoria) {
     return maximo + 1;
 }
 
-// Resultados
-console.log("Total de servicios:", contarServicios(catalogo));
-console.log("Profundidad:", profundidad(catalogo));
-
-listarCatalogo(catalogo);
+function mostrarCatalogo() {
+    console.log("Total de servicios:", contarServicios(catalogo));
+    console.log("Profundidad:", profundidad(catalogo));
+    listarCatalogo(catalogo);
+}
 
 
 function buscarServicio(categoria, nombre) {
@@ -171,42 +171,52 @@ function serviciosEnRango(categoria, min, max) {
     return resultado;
 }
 
-const nombres = [
-    "Consulta general",
-    "Consulta ocular",
-    "Peluquería"
-];
+if (require.main === module) {
+    mostrarCatalogo();
 
-console.log("\n--- BÚSQUEDA DE SERVICIOS ---");
+    const nombres = [
+        "Consulta general",
+        "Consulta ocular",
+        "Peluquería"
+    ];
 
-for (const nombre of nombres) {
-    console.log(nombre, buscarServicio(catalogo, nombre));
+    console.log("\n--- BÚSQUEDA DE SERVICIOS ---");
+
+    for (const nombre of nombres) {
+        console.log(nombre, buscarServicio(catalogo, nombre));
+    }
+
+    console.log("\n--- RUTAS DE SERVICIOS ---");
+
+    for (const nombre of nombres) {
+        console.log(nombre, rutaDeServicio(catalogo, nombre));
+    }
+
+    console.log("\n--- PRECIO DE PAQUETES ---");
+
+    const consultas = catalogo.subcategorias.find(
+        categoria => categoria.nombre === "Consultas"
+    );
+
+    const cirugias = catalogo.subcategorias.find(
+        categoria => categoria.nombre === "Cirugías"
+    );
+
+    console.log("Paquete Consultas:", precioPaquete(consultas));
+    console.log("Paquete Cirugías:", precioPaquete(cirugias));
+    console.log("Paquete completo:", precioPaquete(catalogo));
+
+    console.log("\n--- SERVICIOS EN RANGO ---");
+
+    console.table(serviciosEnRango(catalogo, 60000, 60000));
+    console.table(serviciosEnRango(catalogo, 120000, 120000));
+    console.table(serviciosEnRango(catalogo, 500000, 600000));
 }
 
-console.log("\n--- RUTAS DE SERVICIOS ---");
-
-for (const nombre of nombres) {
-    console.log(nombre, rutaDeServicio(catalogo, nombre));
-}
-
-console.log("\n--- PRECIO DE PAQUETES ---");
-
-const consultas = catalogo.subcategorias.find(
-    categoria => categoria.nombre === "Consultas"
-);
-
-const cirugias = catalogo.subcategorias.find(
-    categoria => categoria.nombre === "Cirugías"
-);
-
-console.log("Paquete Consultas:", precioPaquete(consultas));
-console.log("Paquete Cirugías:", precioPaquete(cirugias));
-console.log("Paquete completo:", precioPaquete(catalogo));
-
-console.log("\n--- SERVICIOS EN RANGO ---");
-
-console.table(serviciosEnRango(catalogo, 60000, 60000));
-console.table(serviciosEnRango(catalogo, 120000, 120000));
-console.table(serviciosEnRango(catalogo, 500000, 600000));
-
-module.exports = catalogo;
+module.exports = {
+    catalogo,
+    mostrarCatalogo,
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete
+};

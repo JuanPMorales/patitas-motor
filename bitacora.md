@@ -531,3 +531,9 @@ una pila o arreglo auxiliar.
 Se conservarán las versiones recursivas con fines educativos,
 pero se priorizarán las iterativas por su eficiencia,
 menor consumo de memoria y escalabilidad.
+
+## Cierre de bitacora
+
+Durante el proyecto aprendí a implementar y elegir estructuras de datos según las necesidades del problema, analizando su complejidad temporal y espacial.
+
+Comprendí las ventajas de las listas enlazadas, las colas, las pilas y la recursividad, así como sus limitaciones.

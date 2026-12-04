@@ -1,4 +1,4 @@
-const Nodo = require('./nodo')
+const Nodo = require('./Nodo')
 
 class Cola {
     constructor(){

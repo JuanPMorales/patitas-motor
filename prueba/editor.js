@@ -1,4 +1,4 @@
-const Editor = require("../src/Editor.js");
+const Editor = require("../src/dominio/Editor.js");
 
 const editor = new Editor();
 

@@ -1,4 +1,4 @@
-const listaEnlazada = require('../src/ListaEnlazada')
+const listaEnlazada = require('../src/estructuras/ListaEnlazada')
 
 const listaInicio = new listaEnlazada()
 const listaFinal = new listaEnlazada()

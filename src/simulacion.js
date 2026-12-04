@@ -1,8 +1,5 @@
-const Recepcion = require("./Recepcion.js");
-const Editor = require("./Editor.js");
-
-const editor = new Editor();
-const recepcion = new Recepcion();
+const Recepcion = require("./dominio/Recepcion.js");
+const Editor = require("./dominio/Editor.js");
 
 const turnos = [
     {
@@ -66,57 +63,61 @@ function aHoras(minutos){
     return partes.map(parte => String(parte).padStart(2, "0")).join(":")
 }
 
-// Reloj simulado 
-const duracionConsulta = 20;
+function simularManana() {
+    const editor = new Editor();
+    const recepcion = new Recepcion();
 
-let tiempoActual = aMinutos("08:00")
-let consultorioLibre = tiempoActual
-let llegadas = 0
+    const duracionConsulta = 20;
 
-const resultado = []
-let atencionActual = null;
+    let tiempoActual = aMinutos("08:00")
+    let consultorioLibre = tiempoActual
+    let llegadas = 0
 
-while(resultado.length < turnos.length || atencionActual !== null){
-    while(llegadas < turnos.length && aMinutos(turnos[llegadas].horaLlegada) <= tiempoActual){
-        recepcion.registrarLlegada(turnos[llegadas])
-        llegadas++
-    } 
+    const resultado = []
+    let atencionActual = null;
 
-    if (atencionActual !== null && tiempoActual >= consultorioLibre) {
-        editor.agregar(atencionActual.mascota, atencionActual);
-        atencionActual = null;
-    }
-
-
-    if (tiempoActual >= consultorioLibre && resultado.length < turnos.length){
-        const turno = recepcion.llamarSiguiente();
-
-        if (turno != null){
-            const espera = tiempoActual - aMinutos(turno.horaLlegada)
-
-            resultado.push({
-                mascota: turno.mascota,
-                tipo: turno.tipo,
-                llegada: turno.horaLlegada,
-                atencion: aHoras(tiempoActual),
-                espera: espera
-            });
-
-
-            atencionActual = {
-                mascota: turno.mascota,
-                motivo: turno.motivo,
-                tipo: turno.tipo,
-                inicio: aHoras(tiempoActual),
-                fin: aHoras(tiempoActual + duracionConsulta)
-            }
-        consultorioLibre = tiempoActual + duracionConsulta
+    while(resultado.length < turnos.length || atencionActual !== null){
+        while(llegadas < turnos.length && aMinutos(turnos[llegadas].horaLlegada) <= tiempoActual){
+            recepcion.registrarLlegada(turnos[llegadas])
+            llegadas++
         }
-    }
-    tiempoActual++
-}
 
-// console.table(resultado);
+        if (atencionActual !== null && tiempoActual >= consultorioLibre) {
+            editor.agregar(atencionActual.mascota, atencionActual);
+            atencionActual = null;
+        }
+
+
+        if (tiempoActual >= consultorioLibre && resultado.length < turnos.length){
+            const turno = recepcion.llamarSiguiente();
+
+            if (turno != null){
+                const espera = tiempoActual - aMinutos(turno.horaLlegada)
+
+                resultado.push({
+                    mascota: turno.mascota,
+                    tipo: turno.tipo,
+                    llegada: turno.horaLlegada,
+                    atencion: aHoras(tiempoActual),
+                    espera: espera
+                });
+
+
+                atencionActual = {
+                    mascota: turno.mascota,
+                    motivo: turno.motivo,
+                    tipo: turno.tipo,
+                    inicio: aHoras(tiempoActual),
+                    fin: aHoras(tiempoActual + duracionConsulta)
+                }
+                consultorioLibre = tiempoActual + duracionConsulta
+            }
+        }
+        tiempoActual++
+    }
+
+    return { editor, recepcion, resultado };
+}
 
 function promedioEspera(resultado, tipo){
     const turnos = resultado.filter(turno => turno.tipo === tipo);
@@ -128,7 +129,7 @@ function promedioEspera(resultado, tipo){
     return turnos.length > 0 ? total / turnos.length : 0;
 }
 
-function mostrarReporte(){
+function mostrarReporte(resultado){
     console.log("Reporte");
 
     console.table(resultado);
@@ -147,7 +148,7 @@ function mostrarReporte(){
 }
 
 // Dia 2 - minireto 8
-function simulacionError(){
+function simulacionError(editor, mostrarRehacer = false){
     console.log("Error");
     const nuevaAtencion = {
         mascota: "Toby",
@@ -162,6 +163,14 @@ function simulacionError(){
 
     editor.deshacer();
     console.log("Deshacer: atención equivocada eliminada.");
+
+    if (mostrarRehacer) {
+        editor.rehacer();
+        console.log("Rehacer: atención equivocada restaurada en Luna.");
+
+        editor.deshacer();
+        console.log("Deshacer: atención equivocada eliminada de nuevo.");
+    }
 
     editor.agregar("Toby", nuevaAtencion);
     console.log("Corrección: atención registrada en Toby.");
@@ -182,7 +191,7 @@ function simulacionError(){
     console.log("Pila rehacer vacía:", editor.pilaRehacer.estaVacia());
 }
 
-function mostrarHistoriales() {
+function mostrarHistoriales(editor) {
 
     console.log("Historial Clinico");
 
@@ -195,12 +204,18 @@ function mostrarHistoriales() {
     });
 }
 
-function validarSeguridad(){
+function validarSeguridad(recepcion){
     console.log("Validar seguridad");
     recepcion.llamarSiguiente()
 }
 
-simulacionError();
-mostrarReporte();
-mostrarHistoriales();
-validarSeguridad();
+if (require.main === module) {
+    const { editor, recepcion, resultado } = simularManana();
+
+    simulacionError(editor);
+    mostrarReporte(resultado);
+    mostrarHistoriales(editor);
+    validarSeguridad(recepcion);
+}
+
+module.exports = { simularManana, mostrarReporte, simulacionError, mostrarHistoriales };

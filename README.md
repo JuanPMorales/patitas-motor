@@ -1,60 +1,61 @@
-# Patitas Motor — v0.2
+# Patitas Motor — v1.0
 
 ## Descripción
 
-Patitas Motor es un proyecto desarrollado en JavaScript con Node.js que permite administrar los historiales clínicos, los turnos de atención y las acciones de la recepcionista de una clínica veterinaria mediante estructuras de datos enlazadas.
+Patitas Motor es un proyecto educativo desarrollado en JavaScript con Node.js que simula un sistema de gestión veterinaria mediante estructuras de datos.
 
-Su objetivo es registrar, consultar, insertar y eliminar atenciones veterinarias, gestionar turnos con prioridad de urgencias y permitir la corrección de registros mediante las operaciones de deshacer y rehacer.
+Permite administrar historiales clínicos, gestionar turnos con prioridad de urgencias, corregir registros y consultar un catálogo jerárquico de servicios.
+
+Los datos se almacenan en memoria durante la ejecución, sin utilizar una base de datos.
 
 ## Funcionalidades
 
-- Registrar atenciones veterinarias.
-- Crear historiales independientes por mascota.
-- Agregar nodos al inicio y al final.
-- Buscar, insertar y eliminar atenciones.
-- Consultar la cantidad de atenciones.
-- Calcular el costo total por mascota y el costo general.
-- Consultar la vacunación registrada.
-- Gestionar turnos generales y urgencias.
-- Priorizar las atenciones de urgencia.
-- Simular una jornada de atención veterinaria.
-- Calcular los tiempos y promedios de espera.
-- Registrar automáticamente las consultas terminadas.
-- Deshacer y rehacer acciones.
-- Corregir registros realizados en mascotas equivocadas.
-- Validar que existan turnos antes de llamar al siguiente.
-- Generar reportes en la terminal.
+- Registro y consulta de historiales clínicos por mascota.
+- Cálculo de costos y consulta de vacunaciones.
+- Gestión de turnos generales y urgencias.
+- Simulación de atención y cálculo de tiempos de espera.
+- Corrección de registros mediante deshacer y rehacer.
+- Visualización del catálogo de servicios.
+- Búsqueda de servicios y sus rutas.
+- Cálculo de paquetes con un descuento del 10 %.
+- Filtrado de servicios por rango de precios.
+- Operaciones recursivas sobre listas enlazadas.
+- Validación de estructuras mediante pruebas automatizadas.
 
 ## Estructuras de datos utilizadas
 
-| Estructura | Principio | Función |
+| Estructura | Principio | Uso en Patitas |
 |---|---|---|
-| Nodo | Enlace secuencial | Almacena datos y la referencia al siguiente nodo. |
-| ListaEnlazada | Secuencial | Administra el historial clínico de cada mascota. |
-| Cola | FIFO | Gestiona los turnos generales y de urgencia. |
-| Pila | LIFO | Administra las acciones de deshacer y rehacer. |
-| Map | Clave-valor | Asocia el nombre de cada mascota con su historial. |
-| Arreglo | Secuencial | Almacena los datos iniciales y los resultados de la simulación. |
+| Nodo | Enlace secuencial | Almacenar datos y conectar elementos. |
+| Lista enlazada | Secuencial | Administrar los historiales clínicos. |
+| Cola | FIFO | Gestionar turnos generales y urgencias. |
+| Pila | LIFO | Administrar las acciones de deshacer y rehacer. |
+| Map | Clave-valor | Asociar cada mascota con su historial. |
+| Arreglo | Secuencial | Almacenar turnos, servicios y resultados. |
+| Árbol | Jerárquico | Organizar las categorías y servicios del catálogo. |
+| Pila de llamadas | LIFO | Ejecutar operaciones recursivas. |
 
 ## Estructura del proyecto
 
 ```text
 patitas-motor/
 ├── src/
-│   ├── nodo.js
-│   ├── ListaEnlazada.js
-│   ├── RegistroClinico.js
-│   ├── Cola.js
-│   ├── Recepcion.js
-│   ├── Pila.js
-│   ├── Editor.js
+│   ├── dominio/
+│   │   ├── catalogo.js
+│   │   ├── Editor.js
+│   │   ├── Recepcion.js
+│   │   └── RegistroClinico.js
+│   ├── estructuras/
+│   │   ├── Cola.js
+│   │   ├── ListaEnlazada.js
+│   │   ├── Nodo.js
+│   │   └── Pila.js
 │   ├── reporte.js
 │   └── simulacion.js
+├── prueba/
 ├── pruebas/
-│   ├── nodos.js
-│   ├── lista.js
-│   ├── editor.js
-|   └──cola.js
+│   └── todo.js
+├── demo.js
 ├── bitacora.md
 └── README.md
 ```
@@ -65,108 +66,114 @@ patitas-motor/
 - Node.js.
 - Git y GitHub.
 
-## Cómo ejecutar el proyecto
+## Requisitos
 
-Tener Node.js instalado y ejecutar desde la raíz del proyecto:
+- Tener Node.js instalado.
+- No se requieren dependencias externas.
 
-### Reporte clínico
+## Cómo ejecutar la demostración
 
-```bash
-node src/reporte.js
-```
-
-### Simulación de atención
+Desde la raíz del proyecto, ejecutar:
 
 ```bash
-node src/simulacion.js
+node demo.js
 ```
 
-La simulación muestra:
+La demostración contiene cinco secciones:
 
-- Orden de atención de las mascotas.
-- Hora de llegada e inicio de atención.
-- Tiempo y promedio de espera.
-- Corrección de un registro equivocado.
-- Historial clínico actualizado de cada mascota.
-- Validación de la sala de espera vacía.
+1. Catálogo de servicios con su jerarquía.
+2. Simulación de la mañana con prioridad de urgencias.
+3. Corrección de registros con deshacer y rehacer.
+4. Historiales clínicos finales.
+5. Búsqueda de un servicio, su ruta y precio de paquete.
 
 ## Cómo ejecutar las pruebas
 
 ```bash
-node pruebas/nodos.js
-node pruebas/lista.js
-node pruebas/editor.js
+node pruebas/todo.js
 ```
+
+Las pruebas verifican casos normales y casos borde de las
+estructuras implementadas.
+
+- OK: la operación funciona correctamente.
+- FALLA: el resultado no coincide con lo esperado.
 
 ## Política de atención
 
 - Las urgencias tienen prioridad sobre los turnos generales.
-- Cada cola respeta el orden de llegada (FIFO).
-- Cada consulta tiene una duración de 20 minutos.
+- Cada cola respeta el orden de llegada.
+- Las consultas tienen una duración de 20 minutos.
 - Una consulta iniciada no se interrumpe.
 - Las atenciones se registran al finalizar la consulta.
-- Una acción nueva elimina las acciones pendientes de rehacer.
-- Si no existen turnos pendientes, se muestra un mensaje sin interrumpir el programa.
+- Una nueva acción invalida las acciones pendientes de rehacer.
+- Si la sala está vacía, el sistema muestra un mensaje sin fallar.
 
-## Complejidad algorítmica
+## Limitaciones
 
-| Estructura | Operación | Complejidad temporal |
-|---|---|---|
-| Lista enlazada | Agregar al inicio y al final | O(1) |
-| Lista enlazada | Buscar, insertar por condición y eliminar | O(n) |
-| Lista enlazada | Recorrer | O(n) |
-| Cola | Encolar y desencolar | O(1) |
-| Cola | Consultar el frente | O(1) |
-| Pila | Apilar y desapilar | O(1) |
-| Pila | Consultar el tope | O(1) |
-| Map | Insertar y consultar por clave | O(1) promedio habitual |
-| Arreglo | Acceder por índice | O(1) |
-| Arreglo | Recorrer | O(n) |
-| Arreglo | Agregar al final con push | O(1) amortizado |
-| Editor | Agregar atención | O(1) promedio habitual |
-| Editor | Eliminar, deshacer y rehacer | O(n) en el peor caso |
-
-La simulación tiene una complejidad temporal O(n + t) y una complejidad espacial O(n), donde n representa la cantidad de turnos y t los minutos recorridos durante la jornada.
-
-## Resultados de la simulación
-
-| Indicador | Resultado |
-|---|---|
-| Mascotas atendidas | 7 |
-| Turnos de urgencia | 3 |
-| Turnos generales | 4 |
-| Promedio esperado de urgencias | 8.33 minutos |
-| Promedio esperado de generales | 58.75 minutos |
-| Atenciones registradas | 8 |
-| Corrección con deshacer | Exitosa |
-| Pila de rehacer después de la corrección | Vacía |
-| Validación de sala vacía | Exitosa |
-
-Las ocho atenciones registradas incluyen una atención adicional utilizada para probar la corrección de errores mediante el editor.
-
-## Limitaciones actuales
-
-- El método `buscar()` retorna la primera coincidencia. La consulta de vacunación funciona con los datos actuales porque cada mascota tiene como máximo una vacunación registrada.
-- Los datos se almacenan en memoria y se pierden al finalizar la ejecución.
-- La simulación utiliza consultas con una duración fija de 20 minutos.
-- El cálculo de los promedios de espera está pendiente de corrección y validación.
+- Los datos se pierden al finalizar la ejecución.
+- Las consultas tienen una duración fija.
+- Las funciones recursivas pueden provocar un desbordamiento
+  de la pila de llamadas con estructuras demasiado grandes.
+- La búsqueda de vacunaciones y servicios devuelve la
+  primera coincidencia.
 
 ## Versiones
 
-### v0.1
+| Versión | Descripción |
+|---|---|
+| v0.1 | Nodos, listas enlazadas e historiales clínicos. |
+| v0.2 | Colas, pilas, recepción, simulación y editor. |
+| v1.0 | Catálogo recursivo, reorganización, demostración y pruebas finales. |
 
-- Implementación de nodos y listas simplemente enlazadas.
-- Registro e historiales clínicos.
-- Consulta de atenciones y generación de reportes.
+## Complejidad algorítmica
 
-### v0.2
+| Estructura | Operación | Tiempo | Espacio auxiliar |
+|---|---|---|---|
+| Nodo | Crear | O(1) | O(1) |
+| Lista enlazada | Agregar al inicio o final | O(1) | O(1) |
+| Lista enlazada | Consultar tamaño o si está vacía | O(1) | O(1) |
+| Lista enlazada | Buscar, insertar por condición y eliminar | O(n) | O(1) |
+| Lista enlazada | Recorrer y sumar costos iterativamente | O(n) | O(1) |
+| Lista enlazada | Convertir a arreglo | O(n) | O(n) incluyendo resultado |
+| Lista enlazada | Contar, sumar y buscar recursivamente | O(n) | O(n) |
+| Lista enlazada | Imprimir al revés recursivamente | O(n) | O(n) |
+| Cola | Encolar y desencolar | O(1) | O(1) |
+| Cola | Consultar frente, tamaño o si está vacía | O(1) | O(1) |
+| Pila | Apilar y desapilar | O(1) | O(1) |
+| Pila | Consultar tope, tamaño o si está vacía | O(1) | O(1) |
+| Map | Insertar y consultar por clave | O(1) promedio habitual | O(1) |
+| Map | Recorrer entradas | O(m) | O(1) |
+| Arreglo | Acceder por índice | O(1) | O(1) |
+| Arreglo | Push | O(1) amortizado | O(1) amortizado |
+| Arreglo | Recorrer y reducir | O(n) | O(1) |
+| Arreglo | Filtrar | O(n) | O(r) incluyendo resultado |
+| Árbol | Contar servicios y calcular profundidad | O(c) | O(h) |
+| Árbol | Listar catálogo | O(c + s), sin contar sangría y salida | O(h), sin contar sangría |
+| Árbol | Buscar servicio | O(c + s) | O(h) |
+| Árbol | Obtener ruta | O(c + s + h²) | O(h) |
+| Árbol | Sumar precios y calcular paquete | O(c + s) | O(h) |
+| Árbol | Filtrar servicios por rango | O(c + s + rh) | O(h + r) incluyendo resultado |
 
-- Implementación de colas y pilas enlazadas.
-- Gestión de turnos con prioridad de urgencias.
-- Simulación de una jornada de atención.
-- Editor con deshacer y rehacer.
-- Integración de las estructuras de datos del motor.
-- Validación de seguridad y corrección de registros.
+### Variables de complejidad
+
+- n: cantidad de elementos.
+- m: cantidad de entradas del Map.
+- c: cantidad de categorías.
+- s: cantidad de servicios.
+- h: profundidad del catálogo.
+- r: cantidad de resultados.
+
+Las complejidades corresponden al peor caso, excepto
+cuando se indica promedio o amortización.
+
+### Complejidad de la simulación
+
+- Temporal: O(n + t).
+- Espacial: O(n).
+
+Donde n representa la cantidad de turnos y t la cantidad
+de minutos simulados.
 
 ---
 
